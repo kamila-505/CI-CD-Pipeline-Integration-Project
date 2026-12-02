@@ -15,10 +15,10 @@ jobs:
 
       steps:
           - name: Check GitHub Repository
-            uses: actions/checkout@v4
+            uses: actions/checkout@v5
 
           - name: Install Terraform
-            uses: hashicorp/setup-terraform@v3
+            uses: hashicorp/setup-terraform@v4
 
           - name: Initialize
             run: terraform init
