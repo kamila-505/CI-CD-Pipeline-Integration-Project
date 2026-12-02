@@ -51,7 +51,6 @@ resource "docker_container" "flask" {
 resource "docker_container" "nginx" {
   name  = "reverse-proxy-container"
   image = docker_image.nginx.image_id
-  restart = "unless-stopped"
 
   # Port Mapping
   ports {
@@ -62,19 +61,17 @@ resource "docker_container" "nginx" {
 
   # Bind mound Nginx configuration
   upload {
-    content      = file("${path.module}/reverse-proxy.conf")
+    content_base64      = filebase64("${path.module}/reverse-proxy.conf")
     file = "/etc/nginx/conf.d/default.conf"
-    read_only      = true
   }
 
   upload {
-    content      = file("${path.module}/maintenance/maintenance.html")
+    content_base64      = filebase64("${path.module}/maintenance/maintenance.html")
     file = "/usr/share/nginx/html/maintenance.html"
-    read_only      = true
   }
 
   depends_on = [docker_network.app-nginx-network]
-
+  
   networks_advanced {
     name = docker_network.app-nginx-network.name
   }
