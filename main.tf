@@ -27,11 +27,16 @@ resource "docker_image" "nginx" {
 # Custom Network
 resource "docker_network" "app-nginx-network" {
   name = "app-nginx-network"
+  driver= "bridge"
+  attachable = true
+  ipv6 = false
 }
 # Docker Container for Flask App
 resource "docker_container" "flask" {
   name  = "flask-app"
   image = docker_image.flask.image_id
+
+  depends_on = [docker_network.app-nginx-network]
 
   networks_advanced {
     name = docker_network.app-nginx-network.name
@@ -67,6 +72,8 @@ resource "docker_container" "nginx" {
     read_only      = true
   }
 
+  depends_on = [docker_network.app-nginx-network]
+  
   networks_advanced {
     name = docker_network.app-nginx-network.name
   }
