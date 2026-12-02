@@ -47,7 +47,7 @@ jobs:
                  sleep 5
                  curl -I http://localhost:8080/health || {
                    docker ps -a
-                   docker logs nginx
+                   docker logs reverse-proxy-container
                  }
                  
           - name: Destroy
