@@ -13,7 +13,7 @@ jobs:
     deploy:
       runs-on: ubuntu-latest
       env:
-          DOCKER_HOST: unix:///var/run/docker.sock
+        DOCKER_HOST: unix:///var/run/docker.sock
 
       steps:
           - name: Check GitHub Repository
