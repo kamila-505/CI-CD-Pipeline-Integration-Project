@@ -45,7 +45,10 @@ jobs:
           - name: Test Health Endpoint in Flask App
             run: |
                  sleep 5
-                 curl -I http://localhost:8080/health
+                 curl -I http://localhost:8080/health || {
+                   docker ps -a
+                   docker logs nginx
+                 }
                  
           - name: Destroy
             if: always()
