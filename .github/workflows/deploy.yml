@@ -1,0 +1,53 @@
+name: Deploy (Docker & Terraform)
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    deploy:
+      runs-on: ubuntu-latest
+
+      steps:
+          - name: Check GitHub Repository
+            uses: actions/chechout@v4
+
+          - name: Install Terraform
+            uses: hashicorp/setup-terraform@v3
+
+          - name: Initialize
+            run: terraform init
+
+          - name: Format
+            run: terraform fmt
+
+          - name: Validate
+            run: terraform validate
+
+          - name: Plan
+            run: terraform plan
+
+          - name: Apply
+            run: terraform apply -auto-approve
+
+          - name: Verify Docker Container and Network
+            run: |
+                 docker ps
+                 docker network inspect app-nginx-network
+            
+          - name: Test Health Endpoint in Flask App
+            run: |
+                 sleep 5
+                 curl -I http://localhost:8080/health
+                 
+          - name: Destroy
+            if: always()
+            run: terraform destroy -auto-approve
+
+      
+
