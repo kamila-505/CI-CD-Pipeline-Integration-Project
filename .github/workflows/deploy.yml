@@ -15,7 +15,7 @@ jobs:
 
       steps:
           - name: Check GitHub Repository
-            uses: actions/chechout@v4
+            uses: actions/checkout@v4
 
           - name: Install Terraform
             uses: hashicorp/setup-terraform@v3
